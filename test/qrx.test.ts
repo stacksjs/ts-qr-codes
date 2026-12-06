@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import { QRErrorCorrectLevel, toMatrix, toSvg, toTerminal } from '../packages/ts-qr-codes/src'
+import { QRErrorCorrectLevel, toMatrix, toSvg, toSvgDataUri, toTerminal } from '../packages/ts-qr-codes/src'
 
 describe('qrx', () => {
   it('should export QRErrorCorrectLevel', () => {
@@ -212,5 +212,51 @@ describe('toSvg', () => {
       const y = Number(match[2])
       expect(x < start || x >= start + span || y < start || y >= start + span).toBe(true)
     }
+  })
+})
+
+describe('toSvgDataUri', () => {
+  const PREFIX = 'data:image/svg+xml;charset=utf-8,'
+
+  it('encodes toSvg output into a UTF-8 SVG data URI', () => {
+    const value = 'https://example.com/qr?ref=1&ok=true'
+    const options = { size: 240, margin: 2, color: '#111111', background: '#fafafa' }
+    const uri = toSvgDataUri(value, options)
+
+    expect(uri.startsWith(PREFIX)).toBe(true)
+    const decoded = decodeURIComponent(uri.slice(PREFIX.length))
+    expect(decoded).toBe(toSvg(value, options))
+    expect(decoded).toContain('xmlns="http://www.w3.org/2000/svg"')
+    expect(decoded).toContain('width="240" height="240"')
+  })
+
+  it('works with default options and forwards styling and logo options', () => {
+    const plain = toSvgDataUri('HELLO')
+    expect(plain.startsWith(PREFIX)).toBe(true)
+    expect(decodeURIComponent(plain.slice(PREFIX.length))).toBe(toSvg('HELLO'))
+
+    const styled = toSvgDataUri('https://example.com', {
+      moduleStyle: 'dots',
+      finderStyle: 'rounded',
+      title: 'Check-in pass',
+      logo: { content: '<circle cx="12" cy="12" r="8" fill="#114CFE"/>' },
+    })
+    expect(decodeURIComponent(styled.slice(PREFIX.length))).toContain('aria-label="Check-in pass"')
+    expect(decodeURIComponent(styled.slice(PREFIX.length))).toContain('<circle cx="12" cy="12" r="8" fill="#114CFE"/>')
+  })
+
+  it('prevents raw HTML or attribute injection in the returned URI', () => {
+    const uri = toSvgDataUri('HELLO', {
+      title: '"><img src=x onerror=alert(1)><script>alert(1)</script>',
+      color: '"/><script>alert(1)</script>',
+    })
+
+    expect(uri).not.toContain('<')
+    expect(uri).not.toContain('>')
+    expect(uri).not.toContain('"')
+    expect(uri).not.toContain('#')
+    const decoded = decodeURIComponent(uri.slice(PREFIX.length))
+    expect(decoded).not.toContain('<script>')
+    expect(decoded).toContain('&lt;script&gt;')
   })
 })

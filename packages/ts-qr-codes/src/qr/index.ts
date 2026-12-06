@@ -1929,6 +1929,17 @@ export function toSvg(text: string, options: SvgOptions = {}): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${extent} ${extent}" ${dimensions} shape-rendering="${rendering}" ${label}>${backdrop}${modules}${corners}${mark}</svg>`
 }
 
+/**
+ * Render a QR code as a `data:image/svg+xml` URI suitable for `<img src>` or CSS `url()`.
+ *
+ * Delegates to {@link toSvg} and percent-encodes the SVG output so it can be placed
+ * directly into an image source attribute without raw HTML injection.
+ */
+export function toSvgDataUri(value: string, options: SvgOptions = {}): string {
+  const svg = toSvg(value, options)
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
+}
+
 /** `H` unless the caller already asked for something at least as strong. */
 function highestCorrection(requested?: QRErrorCorrectLevel): QRErrorCorrectLevel {
   return requested === QRErrorCorrectLevel.H || requested === QRErrorCorrectLevel.Q
