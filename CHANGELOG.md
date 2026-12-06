@@ -1,3 +1,20 @@
+[Compare changes](https://github.com/stacksjs/ts-qr-codes/compare/v0.1.9...v0.1.10)
+
+## 🚀 Features
+
+- **qr**: export toSvgDataUri helper for safe SVG data URIs ([ff4717d](https://github.com/stacksjs/ts-qr-codes/commit/ff4717d)) _(by Chris <chrisbreuer93@gmail.com>)_
+
+## 🧹 Chores
+
+- release v0.1.10 ([8020915](https://github.com/stacksjs/ts-qr-codes/commit/8020915)) _(by Chris <chrisbreuer93@gmail.com>)_
+- release v0.1.9 ([edca946](https://github.com/stacksjs/ts-qr-codes/commit/edca946)) _(by Chris <chrisbreuer93@gmail.com>)_
+- run @stacksjs/logsmith, not the unrelated npm 'logsmith' ([969558a](https://github.com/stacksjs/ts-qr-codes/commit/969558a)) _(by Chris <chrisbreuer93@gmail.com>)_
+- release through @stacksjs/bumpx, not the unrelated npm 'bumpx' ([6c1310d](https://github.com/stacksjs/ts-qr-codes/commit/6c1310d)) _(by Chris <chrisbreuer93@gmail.com>)_
+
+## Contributors
+
+- _Chris <chrisbreuer93@gmail.com>_
+
 [Compare changes](https://github.com/stacksjs/ts-qr-codes/compare/v0.1.8...v0.1.9)
 
 ## 🚀 Features
